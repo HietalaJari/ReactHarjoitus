@@ -1,7 +1,8 @@
 import { useState } from 'react'
 import './App.css'
 
-const Laskuri = (props) => {
+//Propsi otettu vastaan suoraan nimellä
+const Laskuri = ({huomio}) => {
 
     //Komponentin tilan määritys
     const[luku, setLuku] = useState(0)
@@ -16,7 +17,7 @@ const Laskuri = (props) => {
       <br></br>
       <button onClick={() => setLuku((luku) => luku = 0)}>Reset</button>
 
-      <button onClick={props.huomio}>Huomio</button>
+      <button onClick={huomio}>Huomio</button>
     </>
   )
 }

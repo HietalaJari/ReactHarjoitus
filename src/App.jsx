@@ -2,6 +2,7 @@ import { useState } from 'react'
 import './App.css'
 import Laskuri from './Laskuri'
 import Viesti from './Viesti'
+import Posts from './Posts'
 
 const App = () => {
 
@@ -13,12 +14,15 @@ const App = () => {
     alert("Huomio!")
   }
 
+
   const [count, setCount] = useState(0)
 
   return (
     <>
       <div>
        <h1>Hello from React</h1>
+
+       
 
        {showLaskuri && <Laskuri huomio={huomio} />}
        <br></br>
@@ -34,6 +38,7 @@ const App = () => {
         </button>
       </div>
       
+      <Posts />
     </>
   )
 }
