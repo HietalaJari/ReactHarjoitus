@@ -4,7 +4,23 @@
   padding: 2rem;
   text-align: center;
 }
-
+.customerDetails {
+  margin: auto;
+  background-color: gray;
+  border-radius:  5px;
+  border-style: groove;
+  width: 85%;
+  ;
+}
+.posts {
+  margin: auto;
+  background-color: grey;
+  border-radius: 5px;
+  max-width: 70%;
+  border-style: solid;
+  border-color: white;
+  margin-bottom: 2%;
+}
 .logo {
   height: 6em;
   padding: 1.5em;

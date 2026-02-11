@@ -3,12 +3,14 @@ import './App.css'
 import Laskuri from './Laskuri'
 import Viesti from './Viesti'
 import Posts from './Posts'
+import CustomerList from './CustomerList'
 
 const App = () => {
 
   //App komponentin tila
   const[x, setX] = useState("")
   const[showLaskuri, setShowLaskuri] = useState(false)
+  
 
   const huomio= () => {
     alert("Huomio!")
@@ -22,7 +24,9 @@ const App = () => {
       <div>
        <h1>Hello from React</h1>
 
-       
+       <CustomerList />
+
+       <Posts />
 
        {showLaskuri && <Laskuri huomio={huomio} />}
        <br></br>
@@ -38,7 +42,7 @@ const App = () => {
         </button>
       </div>
       
-      <Posts />
+      
     </>
   )
 }
