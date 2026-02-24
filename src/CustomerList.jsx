@@ -2,24 +2,31 @@ import { useState, useEffect} from 'react'
 import './App.css'
 import CustomerService from './services/Customer'
 import Customer from './Customer'
+import CustomerAdd from './CustomerAdd'
 
 const CustomerList = () => {
 
     //Komponentin tilan määritys
     const[customers, setCustomers] = useState([])
     const[showCustomers, setShowCustomers] = useState(false)
+    const[lisäystila, setLisäystila] = useState(false)
 
     useEffect(() => {
         CustomerService.getAll()
         .then(data => {
             setCustomers(data)
         })
-    } ,[]
+    } ,[lisäystila]
     )
 
   return (
     <>
-        <h2 onClick={() => setShowCustomers(!showCustomers)}>Customers</h2>
+        <h3><nobr style={{ cursor: 'pointer' }}
+                onClick={() => setShowCustomers(!showCustomers)}>Customers</nobr>
+
+                {!lisäystila && <button className="nappi" onClick={() => setLisäystila(true)}>Add new</button>}</h3>
+
+                {lisäystila && <CustomerAdd setLisäystila={setLisäystila} />}
       
         {
             showCustomers && customers && customers.map(c => (

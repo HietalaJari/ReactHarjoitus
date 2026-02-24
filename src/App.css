@@ -8,7 +8,7 @@
   margin: auto;
   background-color: gray;
   border-radius:  5px;
-  border-style: groove;
+  border-style: solid;
   width: 85%;
   ;
 }
@@ -20,6 +20,13 @@
   border-style: solid;
   border-color: white;
   margin-bottom: 2%;
+}
+.nappi {
+  border-radius: 5px;
+  margin-left: 10px;
+  font-size: 18px;
+  background-color: #888;
+  color: white;
 }
 .logo {
   height: 6em;
