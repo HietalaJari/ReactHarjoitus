@@ -4,7 +4,7 @@ import CustomerService from './services/Customer'
 import Customer from './Customer'
 import CustomerAdd from './CustomerAdd'
 
-const CustomerList = () => {
+const CustomerList = ({setIsPositive, setShowMessage, setMessage}) => {
 
     //Komponentin tilan määritys
     const[customers, setCustomers] = useState([])
@@ -26,7 +26,8 @@ const CustomerList = () => {
 
                 {!lisäystila && <button className="nappi" onClick={() => setLisäystila(true)}>Add new</button>}</h3>
 
-                {lisäystila && <CustomerAdd setLisäystila={setLisäystila} />}
+                {lisäystila && <CustomerAdd setLisäystila={setLisäystila}
+                setIsPositive={setIsPositive} setMessage={setMessage} setShowMessage={setShowMessage} />}
       
         {
             showCustomers && customers && customers.map(c => (

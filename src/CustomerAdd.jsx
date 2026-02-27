@@ -2,7 +2,7 @@ import { useState } from 'react'
 import './App.css'
 import CustomerService from './services/Customer'
 
-const CustomerAdd = ({setLisäystila}) => {
+const CustomerAdd = ({setLisäystila, setIsPositive, setShowMessage, setMessage}) => {
 
     //Komponentin tilan määritys
 const [newCustomerId, setNewCustomerId] = useState('')
@@ -37,15 +37,27 @@ const handleSubmit = (event) => {
      CustomerService.create(newCustomer)
     .then(response => {
       if (response.status === 200) {
-        alert("Added new Customer: " + newCustomer.companyName)
+        setMessage("Added new Customer: " + newCustomer.companyName)
+        setIsPositive(true)
+        setShowMessage(true)
+
+        setTimeout(() => {
+        setShowMessage(false)
+       }, 5000)
+       
         setLisäystila(false)
       }
 
       })
       .catch(error => {
-        alert("Error")
+        setMessage(error.message)
+        setIsPositive(false)
+        setShowMessage(true)
+
+        setTimeout(() => {
+          setShowMessage(false)
+         }, 6000)
       })
-      
 }
 
   return (
