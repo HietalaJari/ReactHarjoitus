@@ -1,17 +1,66 @@
 import { useState} from 'react'
 import './App.css'
+import CustomerService from './services/Customer'
 
 //Props on nimeltään customer
-const Customer = ({customer}) => {
+const Customer = ({customer, editCustomer, setIsPositive, setShowMessage, setMessage, reload, reloadNow}) => {
 
     //Komponentin tilan määritys
     const[showDetails, setShowDetails] = useState(false)
 
+    const deleteCustomer = (customer) => {
+        let vastaus = window.confirm(`Remove Customer ${customer.companyName}`) 
+
+        if (vastaus === true){
+            CustomerService.remove(customer.customerId)
+                .then(res => {
+        if (res.status === 200) {
+        setMessage(`Successfully removed customer ${customer.companyName}`)
+        setIsPositive(true)
+        setShowMessage(true)
+        window.scrollBy(0, -10000) // Scrollataan ylös jotta nähdään alert
+
+        // Ilmoituksen piilotus
+        setTimeout(() => {
+        setShowMessage(false)},
+        5000
+        )
+        reloadNow(!reload)
+        }
+        
+            }
+        )
+        .catch(error => {
+            setMessage(error)
+            setIsPositive(false)
+            setShowMessage(true)
+            window.scrollBy(0, -10000) // Scrollataan ylös jotta nähdään alert
+    
+            setTimeout(() => {
+              setShowMessage(false)
+             }, 6000)
+          })
+
+    } // Jos poisto halutaankin perua
+    else {
+    setMessage('Poisto peruttu onnistuneesti.')
+        setIsPositive(true)
+        setShowMessage(true)
+        window.scrollBy(0, -10000) // Scrollataan ylös jotta nähdään alert
+
+        // Ilmoituksen piilotus
+        setTimeout(() => {
+        setShowMessage(false)},
+        5000
+        )
+    }
+}
+
   return (
     <div className='customerDiv'>
-        <h4 onMouseEnter={() => setShowDetails(true)}
-            onMouseLeave={() => setShowDetails(false)}>
-                {customer.companyName}
+
+        <h4 onClick={() => setShowDetails(!showDetails)}>
+                {customer.companyName} 
         </h4>
 
         {showDetails && <div className='customerDetails'>
@@ -33,6 +82,11 @@ const Customer = ({customer}) => {
                         <td>{customer.address}</td>
                         <td>{customer.city}</td>
                         <td>{customer.country}</td>
+                        
+                    </tr>
+                    <tr>
+                        <th><button onClick={() => deleteCustomer(customer)}>Delete</button></th>
+                        <th><button onClick={() => editCustomer(customer)}>Edit</button></th>
                     </tr>
                 </tbody>
             </table></div>}
