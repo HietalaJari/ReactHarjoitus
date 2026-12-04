@@ -1,16 +1,54 @@
-# React + Vite
+# Northwind React
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+React-käyttöliittymä Northwind-esimerkkitietokannalle. Sovellus hakee ja muokkaa tietoja omasta .NET REST -rajapinnastani ([NorthwindRestApi](https://github.com/HietalaJari/NorthwindRestApi)).
 
-Currently, two official plugins are available:
+Tein projektin harjoitustyönä tieto- ja viestintätekniikan opinnoissa Careeriassa.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Mitä sovelluksella voi tehdä
 
-## React Compiler
+- **Kirjautuminen.** Käyttäjä kirjautuu tunnuksella ja salasanalla, ja rajapinta palauttaa tokenin. Token lähetetään mukana jokaisessa pyynnössä (`Authorization: Bearer ...`).
+- **Käyttöoikeustasot.** Käyttäjien hallinta näkyy vain pääkäyttäjälle (access level 1).
+- **Asiakkaat, tuotteet ja käyttäjät.** Listaus sekä lisäys, muokkaus ja poisto (CRUD).
+- **Ilmoitukset.** Onnistuneet ja epäonnistuneet toiminnot näytetään käyttäjälle viestinä.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Tekniikat
 
-## Expanding the ESLint configuration
+- React 19 ja Vite
+- React Router (sivujen välinen navigointi)
+- Axios (HTTP-pyynnöt rajapintaan)
+- React Bootstrap (ulkoasu)
+- Jest ja React Testing Library (komponenttitestit)
+- Cypress (end-to-end-testit sekä käyttöliittymälle että rajapinnalle)
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Rakenne
+
+```
+src/
+  services/        Rajapintakutsut (Auth, Customer, Products, User)
+  Login.jsx        Kirjautuminen
+  CustomerList.jsx Asiakkaat (+ CustomerAdd, CustomerEdit)
+  Products.jsx     Tuotteet (+ ProductAdd, ProductEdit)
+  UserList.jsx     Käyttäjät (+ UserAdd, UserEdit)
+  Product.test.jsx Jest-testit
+cypress/e2e/       Cypress-testit
+```
+
+Rajapintakutsut on erotettu omiin service-tiedostoihinsa, jotta komponentit eivät käsittele HTTP-pyyntöjä suoraan.
+
+## Käynnistys
+
+Sovellus tarvitsee rinnalleen käynnissä olevan [NorthwindRestApi](https://github.com/HietalaJari/NorthwindRestApi)-rajapinnan (oletuksena `https://localhost:7138`).
+
+```
+npm install
+npm run dev
+```
+
+Sovellus aukeaa osoitteeseen `http://localhost:5173`.
+
+## Testit
+
+```
+npm test            # Jest-komponenttitestit
+npx cypress open    # Cypress-testit (sovelluksen ja rajapinnan pitää olla käynnissä)
+```
