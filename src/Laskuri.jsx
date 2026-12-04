@@ -17,7 +17,7 @@ const Laskuri = ({huomio}) => {
       <br></br>
       <button onClick={() => setLuku((luku) => luku = 0)}>Reset</button>
 
-      <button onClick={huomio}>Huomio</button>
+     
     </>
   )
 }

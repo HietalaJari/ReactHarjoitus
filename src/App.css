@@ -1,8 +1,14 @@
-#root {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 2rem;
+.App {
   text-align: center;
+}
+#root {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  text-align: left;
+}
+#userTable {
+  margin: auto;
 }
 .customerDetails {
   margin: auto;
@@ -92,4 +98,11 @@
 
 .read-the-docs {
   color: #888;
+}
+
+.content {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+  align-content: center;
 }

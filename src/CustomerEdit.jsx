@@ -66,21 +66,30 @@ const handleSubmit = (event) => {
        <h2>Customer Edit</h2> 
 
        <form onSubmit={handleSubmit}>
+        <div>Customer Id</div>
         <div><input type='text' value={newCustomerId} disabled /></div>
+        <div>Company Name</div>
         <div><input type='text' value={newCompanyName} onChange={({ target }) => setNewCompanyName(target.value)} placeholder='Company Name' /></div>
+        <div>Contact Name</div>
         <div><input type='text' value={newContactName} onChange={({ target }) => setNewContactName(target.value)} placeholder='Contact Name' /></div>
+        <div>Contact Title</div>
         <div><input type='text' value={newContactTitle} onChange={({ target }) => setNewContactTitle(target.value)} placeholder='Contact Title '/></div>
-
+        <div>Country</div>
         <div><input type='text' value={newCountry} onChange={({ target }) => setNewCountry(target.value)} placeholder='Country' /></div>
+        <div>Address</div>
         <div><input type='text' value={newAddress} onChange={({ target }) => setNewAddress(target.value)} placeholder='Address' /></div>
+        <div>City</div>
         <div><input type='text' value={newCity} onChange={({ target }) => setNewCity(target.value)} placeholder='City' /></div>
-
+        <div>PostalCode</div>
         <div><input type='text' value={newPostalCode} onChange={({ target }) => setNewPostalCode(target.value)} placeholder='PostalCode' /></div>
+        <div>Phone</div>
         <div><input type='text' value={newPhone} onChange={({ target }) => setNewPhone(target.value)} placeholder='Phone' /></div>
+        <div>Fax</div>
         <div><input type='text' value={newFax} onChange={({ target }) => setNewFax(target.value)} placeholder='Fax' /></div>
 
         <input type='submit' value='save'/>
         <input type='button' value='back' onClick={() => setMuokkaustila(false)}/>
+       
        </form>
     </div>
   )
